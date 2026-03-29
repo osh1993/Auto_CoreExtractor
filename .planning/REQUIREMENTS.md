@@ -40,15 +40,15 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INGST-04 | Phase 1 | Complete |
-| INGST-01 | Phase 2 | Pending |
-| INGST-02 | Phase 2 | Pending |
-| INGST-03 | Phase 2 | Pending |
-| STT-01 | Phase 3 | Pending |
-| STT-02 | Phase 3 | Pending |
-| STT-03 | Phase 3 | Pending |
-| MIN-01 | Phase 4 | Pending |
-| MIN-02 | Phase 4 | Pending |
-| MIN-03 | Phase 4 | Pending |
+| INGST-01 | Phase 2 | Complete |
+| INGST-02 | Phase 2 | Complete |
+| INGST-03 | Phase 2 | Complete |
+| STT-01 | Phase 3 | Complete |
+| STT-02 | Phase 3 | Complete |
+| STT-03 | Phase 3 | Complete |
+| MIN-01 | Phase 4 | Complete |
+| MIN-02 | Phase 4 | Complete |
+| MIN-03 | Phase 4 | Complete |
 | UI-01 | Phase 5 | Pending |
 | UI-02 | Phase 5 | Pending |
 | UI-03 | Phase 5 | Pending |
