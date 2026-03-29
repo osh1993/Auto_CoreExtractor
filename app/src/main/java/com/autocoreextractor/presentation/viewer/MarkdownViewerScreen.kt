@@ -20,6 +20,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,7 +42,7 @@ fun MarkdownViewerScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { 
+                    IconButton(onClick = {
                         minutes?.markdownContent?.let { shareContent(context, it) }
                     }) {
                         Icon(Icons.Default.Share, contentDescription = "Share")
@@ -69,45 +70,40 @@ fun MarkdownViewerScreen(
 }
 
 fun parseMarkdown(text: String) = buildAnnotatedString {
-    // A very simple Markdown to AnnotatedString parser
-    // Handling bold: **text** and ## headings
-    val lines = text.split("
-")
+    val lines = text.split("\n")
     for (line in lines) {
-        if (line.startsWith("## ")) {
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = MaterialTheme.typography.headlineSmall.fontSize)) {
-                append(line.removePrefix("## ") + "
-
-")
+        when {
+            line.startsWith("## ") -> {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp)) {
+                    append(line.removePrefix("## ") + "\n\n")
+                }
             }
-        } else if (line.startsWith("# ")) {
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = MaterialTheme.typography.headlineMedium.fontSize)) {
-                append(line.removePrefix("# ") + "
-
-")
+            line.startsWith("# ") -> {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 28.sp)) {
+                    append(line.removePrefix("# ") + "\n\n")
+                }
             }
-        } else {
-            // Very naive bold parser
-            var i = 0
-            while (i < line.length) {
-                if (i < line.length - 1 && line[i] == '*' && line[i + 1] == '*') {
-                    val endToken = line.indexOf("**", i + 2)
-                    if (endToken != -1) {
-                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                            append(line.substring(i + 2, endToken))
+            else -> {
+                var i = 0
+                while (i < line.length) {
+                    if (i < line.length - 1 && line[i] == '*' && line[i + 1] == '*') {
+                        val endToken = line.indexOf("**", i + 2)
+                        if (endToken != -1) {
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                append(line.substring(i + 2, endToken))
+                            }
+                            i = endToken + 2
+                        } else {
+                            append(line[i])
+                            i++
                         }
-                        i = endToken + 2
                     } else {
                         append(line[i])
                         i++
                     }
-                } else {
-                    append(line[i])
-                    i++
                 }
+                append("\n")
             }
-            append("
-")
         }
     }
 }

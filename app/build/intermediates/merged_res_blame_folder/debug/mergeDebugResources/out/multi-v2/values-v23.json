@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.autocoreextractor.app-mergeDebugResources-64:/values-v23/values-v23.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\ADMIN\\.gradle\\caches\\8.9\\transforms\\220d9dd384689d9902f193ccce16611b\\transformed\\work-runtime-2.9.0\\res\\values-v23\\values-v23.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,121",
+                        "endColumns": "65,62",
+                        "endOffsets": "116,179"
+                    }
+                }
+            ]
+        }
+    ]
+}
