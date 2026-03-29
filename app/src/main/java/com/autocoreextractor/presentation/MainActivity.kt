@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.Text
+import com.autocoreextractor.presentation.theme.AutoCoreExtractorTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -15,7 +15,9 @@ class MainActivity : ComponentActivity() {
         handleShareIntent(intent)
         
         setContent {
-            Text("Auto_CoreExtractor - MainActivity Dashboard Stub")
+            AutoCoreExtractorTheme {
+                AppNavigation()
+            }
         }
     }
 
