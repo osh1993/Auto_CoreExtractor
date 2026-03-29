@@ -39,7 +39,7 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INGST-04 | Phase 1 | Pending |
+| INGST-04 | Phase 1 | Complete |
 | INGST-01 | Phase 2 | Pending |
 | INGST-02 | Phase 2 | Pending |
 | INGST-03 | Phase 2 | Pending |
